@@ -1,14 +1,38 @@
-[
-  {
-    "id": "capo-001",
-    "brand": "Da verificare",
-    "title": "Giacca in denim",
-    "size": "L",
-    "condition": "Buone condizioni",
-    "defects": "Non evidenti nelle foto",
-    "price": 35,
-    "whatsapp_phone": "",
-    "image": "",
-    "status": "disponibile"
-  }
-]
+{
+  "aggiornato": "2026-12-20",
+  "capi": [
+    {
+      "sku": "RS-0001",
+      "brand": "Levi's",
+      "categoria": "Jeans",
+      "taglia": "32",
+      "condizioni": "Ottime condizioni",
+      "prezzo": 38,
+      "foto": [],
+      "stato": "disponibile",
+      "vinted_url": "https://www.vinted.it/"
+    },
+    {
+      "sku": "RS-0002",
+      "brand": "The North Face",
+      "categoria": "Giacca",
+      "taglia": "M",
+      "condizioni": "Come nuovo",
+      "prezzo": 89,
+      "foto": [],
+      "stato": "disponibile",
+      "vinted_url": "https://www.vinted.it/"
+    },
+    {
+      "sku": "RS-0003",
+      "brand": "Ralph Lauren",
+      "categoria": "Polo",
+      "taglia": "L",
+      "condizioni": "Buone condizioni",
+      "prezzo": 29.5,
+      "foto": [],
+      "stato": "riservato",
+      "vinted_url": "https://www.vinted.it/"
+    }
+  ]
+}
