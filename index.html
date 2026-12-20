@@ -2,289 +2,103 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resell Shop: capi usati di marca</title>
-<meta name="description" content="Capi usati di grandi marchi. Si acquista su Vinted.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="RESELL SHOP: abbigliamento second-hand selezionato, streetwear e grandi marchi.">
+<title>RESELL SHOP — Capi selezionati</title>
 <style>
-:root{
-  --bg:#EDF0F3;--card:#fff;--ink:#17233A;--muted:#5E6A7D;--line:#D3D9E1;
-  --accent:#2B45F5;--accent-ink:#fff;
-  --new:#1E7A4F;--great:#2B45F5;--good:#9A6200;--neutral:#5E6A7D;
-  --head:"Bricolage Grotesque",Figtree,system-ui,sans-serif;
-  --body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0F1626;--card:#18213A;--ink:#E8ECF4;--muted:#9AA6BB;--line:#2A3550;
-    --accent:#8C9BFF;--accent-ink:#0F1626;--new:#4FC08A;--great:#8C9BFF;--good:#E2A93B;--neutral:#9AA6BB}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-.top{padding:clamp(28px,6vw,64px) 0 22px}
-h1{font:800 clamp(2.6rem,9vw,5.2rem)/.95 var(--head);letter-spacing:-.035em;margin:0}
-.lead{max-width:44ch;color:var(--muted);margin:14px 0 0;font-size:1.05rem}
-
-.filters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding:12px 0}
-.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.q{grid-column:1/-1}
-@media(min-width:820px){.fgrid{grid-template-columns:1.6fr repeat(4,1fr)}.q{grid-column:auto}}
-select,input[type=search]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;
-  background:var(--card);color:var(--ink);font:inherit;padding:0 12px}
-.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
-.frow label{display:flex;align-items:center;gap:8px;font-size:.95rem}
-.frow input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
-.frow select{width:auto;height:36px;font-size:.92rem}
-.count{margin-left:auto;color:var(--muted);font-size:.92rem}
-.link{background:none;border:0;padding:6px 2px;font:inherit;font-size:.92rem;color:var(--accent);cursor:pointer;text-decoration:underline}
-
-.grid{list-style:none;margin:0;padding:24px 0 56px;display:grid;gap:22px 18px;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-.card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.photo{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--line)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.ph{width:100%;height:100%;display:grid;place-items:center;font:800 3.4rem var(--head);letter-spacing:-.03em;
-  color:hsl(var(--h) 28% 32%);background:hsl(var(--h) 24% 82%)}
-@media (prefers-color-scheme:dark){.ph{color:hsl(var(--h) 30% 78%);background:hsl(var(--h) 22% 24%)}}
-.stato{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--bg);font:600 .8rem var(--body);
-  padding:4px 10px;border-radius:99px}
-.off .photo img,.off .ph{filter:grayscale(1);opacity:.55}
-
-/* cartellino appeso */
-.tag{position:relative;display:block;margin:-26px 12px 0;background:var(--card);border:1px solid var(--line);
-  border-radius:6px 6px 12px 12px;padding:18px 14px 12px;box-shadow:0 6px 14px -8px rgb(10 20 40 / .35)}
-.tag::before{content:"";position:absolute;top:6px;left:50%;width:9px;height:9px;margin-left:-5px;
-  border-radius:50%;background:var(--bg);border:1px solid var(--line)}
-.brand{display:block;font:800 1.15rem/1.15 var(--head);letter-spacing:-.01em}
-.meta{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
-.badge{display:inline-block;margin-top:8px;font:600 .8rem var(--body);padding:2px 9px;border-radius:99px;
-  color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);
-  background:color-mix(in srgb,var(--c) 10%,transparent)}
-.b-new{--c:var(--new)}.b-great{--c:var(--great)}.b-good{--c:var(--good)}.b-neutral{--c:var(--neutral)}
-.price{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
-.price b{font:800 1.5rem var(--head);letter-spacing:-.02em}
-.sku{color:var(--muted);font-size:.82rem}
-
-.msg{padding:48px 0;color:var(--muted);text-align:center}
-.msg[hidden]{display:none}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
-
-dialog{border:0;border-radius:18px;padding:0;width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 24px);
-  overflow:auto;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgb(10 16 30 / .62)}
-.dlg{display:grid}
-@media(min-width:760px){.dlg{grid-template-columns:1.05fr 1fr}}
-.gal{padding:16px}
-.gal .photo{border-radius:12px}
-.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
-.thumbs button{flex:0 0 60px;height:80px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;
-  background:var(--line);cursor:pointer}
-.thumbs button[aria-current=true]{border-color:var(--accent)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.info{padding:24px 22px 24px;position:relative}
-.info h2{font:800 1.9rem/1.05 var(--head);letter-spacing:-.025em;margin:0 36px 4px 0}
-.info .big{font:800 2.1rem var(--head);margin:14px 0}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 18px}
-dt{color:var(--muted)}dd{margin:0;font-weight:500}
-.x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
-.btn{display:flex;justify-content:center;align-items:center;width:100%;height:48px;border-radius:12px;
-  font:600 1rem var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);margin-top:8px}
-.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
-.hint{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+:root{color-scheme:light;--bg:#f4f3ef;--ink:#151a22;--muted:#69717e;--card:#fff;--line:#e4e3de;--dark:#101522;--lime:#c8f169;--blue:#354be8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1200px,calc(100% - 36px));margin:auto}
+header{background:var(--dark);color:white;padding:28px 0 56px}.nav{display:flex;align-items:center;justify-content:space-between}.logo{font-size:13px;font-weight:850;letter-spacing:.18em}.nav small{color:#aab2c0}.hero{padding-top:62px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:end}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,100px);line-height:.88;letter-spacing:-.075em;margin:16px 0 20px}.hero p{max-width:460px;color:#bac2ce;font-size:16px;margin:0}.hero-note{justify-self:end;max-width:270px;border-left:1px solid #48505d;padding-left:18px;color:#b5bdc9;font-size:13px}
+.filters{position:sticky;top:0;background:#f4f3eff2;backdrop-filter:blur(12px);z-index:3;border-bottom:1px solid var(--line);padding:14px 0}.filter-row{display:grid;grid-template-columns:minmax(180px,1.8fr) repeat(3,minmax(130px,1fr));gap:9px}input,select,textarea{width:100%;border:1px solid #d8d9d5;background:#fff;color:var(--ink);border-radius:10px;padding:12px 13px;min-height:44px;outline-offset:2px}.results{display:flex;align-items:center;justify-content:space-between;padding:28px 0 4px}.results h2{font-size:22px;letter-spacing:-.04em;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:18px 0 70px}.card{min-width:0}.visual{position:relative;aspect-ratio:3/4;background:#e5e5df;border-radius:13px;overflow:hidden}.visual img{width:100%;height:100%;object-fit:cover;display:block}.placeholder{height:100%;display:grid;place-items:center;font-size:44px;font-weight:900;letter-spacing:-.08em;color:#a6a69e}.sku{position:absolute;left:11px;top:11px;background:#fff;color:#252a32;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.08em}.details{padding:12px 2px}.brand{font-size:17px;font-weight:850;letter-spacing:-.03em}.desc{color:var(--muted);font-size:13px;min-height:20px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.price{font-size:21px;font-weight:900;letter-spacing:-.04em}.add{border:0;border-radius:30px;background:var(--dark);color:white;padding:9px 13px;font-size:12px;font-weight:750}.add:hover,.primary:hover{background:#29344a}.empty{padding:70px 0;text-align:center;color:var(--muted)}.cart-float{position:fixed;right:22px;bottom:22px;z-index:4;border:0;border-radius:40px;padding:14px 20px;background:var(--lime);color:#18210e;font-weight:900;box-shadow:0 6px 25px #0002}.overlay{position:fixed;inset:0;background:#0b0f18a8;display:none;place-items:center;padding:16px;z-index:8}.overlay.open{display:grid}.panel{width:min(570px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{margin:0;font-size:25px;letter-spacing:-.05em}.close{border:0;background:#eef0f3;border-radius:50%;width:38px;height:38px;font-size:20px}.cart-line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.remove{border:0;background:none;color:#a33;font-size:12px}.total{font-weight:900;font-size:20px;margin:18px 0}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.check{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#4f5865;margin:14px 0}.check input{width:17px;min-height:17px;margin:1px 0 0}.primary{border:0;border-radius:10px;background:var(--dark);color:white;padding:13px 18px;font-weight:850;width:100%}.primary:disabled{opacity:.45;cursor:not-allowed}.notice{font-size:12px;color:#68717e;line-height:1.5}.status{font-size:13px;margin-top:12px;min-height:20px}footer{background:var(--dark);color:#aeb6c3;padding:28px 0;font-size:12px}footer a{color:white;text-decoration:none;margin-right:18px}.footrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-note{justify-self:start}.filter-row{grid-template-columns:1fr 1fr}.filter-row input{grid-column:1/-1}}
+@media(max-width:580px){.wrap{width:calc(100% - 26px)}header{padding-bottom:38px}.hero{padding-top:44px}.hero h1{font-size:58px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.brand{font-size:15px}.desc{font-size:12px}.price{font-size:18px}.add{padding:8px 10px}.visual{border-radius:10px}.results h2{font-size:19px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <h1>Resell Shop</h1>
-  <p class="lead">Capi usati di grandi marchi, scelti uno per uno. Si acquista su Vinted.</p>
+<header><div class="wrap">
+ <div class="nav"><div class="logo">RESELL / SHOP</div><small>SECOND-HAND · STREETWEAR · BRAND</small></div>
+ <div class="hero"><div><div class="eyebrow">Selezione indipendente</div><h1>WEAR IT.<br>RESELL IT.</h1><p>Capi selezionati, grandi marchi e streetwear. Ogni pezzo viene inserito nel catalogo dopo il controllo e la preparazione.</p></div><div class="hero-note">Scopri la selezione disponibile. Puoi inviare una richiesta di acquisto o prenotazione: ti ricontatteremo per confermare il capo e organizzare la consegna.</div></div>
 </div></header>
-
-<section class="filters" aria-label="Filtri"><div class="wrap">
-  <div class="fgrid">
-    <input class="q" id="q" type="search" placeholder="Cerca brand, capo o SKU" aria-label="Cerca">
-    <select id="brand" aria-label="Brand"></select>
-    <select id="categoria" aria-label="Categoria"></select>
-    <select id="taglia" aria-label="Taglia"></select>
-    <select id="cond" aria-label="Condizioni"></select>
-  </div>
-  <div class="frow">
-    <label><input type="checkbox" id="venduti"> Mostra anche i venduti</label>
-    <select id="sort" aria-label="Ordina">
-      <option value="recenti">Più recenti</option>
-      <option value="asc">Prezzo crescente</option>
-      <option value="desc">Prezzo decrescente</option>
-    </select>
-    <button class="link" id="reset" type="button">Azzera filtri</button>
-    <span class="count" id="count" aria-live="polite"></span>
-  </div>
+<section class="filters"><div class="wrap filter-row">
+ <input id="q" type="search" placeholder="Cerca brand, modello o codice SKU" aria-label="Cerca nel catalogo">
+ <select id="brand" aria-label="Filtra per brand"><option value="">Tutti i brand</option></select>
+ <select id="category" aria-label="Filtra per categoria"><option value="">Tutte le categorie</option></select>
+ <select id="sort" aria-label="Ordina"><option value="recent">Più recenti</option><option value="low">Prezzo crescente</option><option value="high">Prezzo decrescente</option></select>
 </div></section>
-
-<main class="wrap">
-  <ul class="grid" id="grid"></ul>
-  <p class="msg" id="empty" hidden>Nessun capo con questi filtri. <button class="link" id="reset2" type="button">Azzera filtri</button></p>
-  <p class="msg" id="err" hidden>Non riesco a caricare il catalogo. Ricarica la pagina tra qualche minuto.</p>
-</main>
-
-<footer><div class="wrap">Acquisti e pagamenti avvengono su Vinted. <span id="agg"></span></div></footer>
-
-<dialog id="dlg" aria-label="Dettaglio capo"></dialog>
-
+<main class="wrap"><div class="results"><h2>La selezione</h2><span class="muted" id="count">Caricamento…</span></div><div id="grid" class="grid"></div><div id="empty" class="empty" hidden>Non ci sono ancora articoli pubblicati. Torna presto a trovarci.</div></main>
+<button class="cart-float" id="openCart">CARRELLO · <span id="cartCount">0</span></button>
+<div class="overlay" id="overlay"><section class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+ <div class="panel-head"><h2 id="cartTitle">La tua selezione</h2><button class="close" id="close" aria-label="Chiudi">×</button></div>
+ <div id="cartItems"></div><div class="total" id="total">Totale indicativo: €0</div>
+ <form id="checkout">
+  <div class="field"><label for="name">Nome e cognome *</label><input id="name" name="name" required maxlength="120" autocomplete="name"></div>
+  <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
+  <div class="field"><label for="phone">Telefono (facoltativo)</label><input id="phone" name="phone" maxlength="40" autocomplete="tel"></div>
+  <div class="field"><label for="city">Città / provincia (facoltativo)</label><input id="city" name="city" maxlength="100" autocomplete="address-level2"></div>
+  <div class="field"><label for="notes">Messaggio (facoltativo)</label><textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea></div>
+  <label class="check"><input type="checkbox" id="privacy" required><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per gestire questa richiesta.</span></label>
+  <p class="notice">L’invio è una richiesta, non un pagamento e non garantisce la conferma dell’ordine. Il pagamento e la consegna saranno concordati successivamente.</p>
+  <button class="primary" id="send" type="submit" disabled>Invia richiesta</button><div class="status" id="status" role="status" aria-live="polite"></div>
+ </form>
+</section></div>
+<footer><div class="wrap footrow"><span>© RESELL SHOP · Catalogo collegato al magazzino RESELL AI.</span><span><a href="privacy.html">Privacy</a><a href="mailto:">Contatti</a></span></div></footer>
 <script>
-(function(){
 "use strict";
-var $=function(s){return document.querySelector(s)};
-function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function eur(n){return new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",
-  minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2}).format(n)}
-function safeUrl(u,httpsOnly){try{var x=new URL(u,location.href);
-  if(x.protocol==="https:")return x.href;
-  return(!httpsOnly&&x.protocol===location.protocol)?x.href:""}catch(e){return""}}
-function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
-
-var ORD=["XXS","XS","S","M","L","XL","XXL","3XL"];
-function tk(t){var i=ORD.indexOf(t.toUpperCase());if(i>=0)return[0,i];var n=parseFloat(t);return isNaN(n)?[2,0]:[1,n]}
-function cmpTaglia(a,b){var x=tk(a),y=tk(b);return x[0]-y[0]||x[1]-y[1]||a.localeCompare(b,"it")}
-
-function condClass(c){c=c.toLowerCase();
-  if(c.indexOf("cartellino")>-1||c.indexOf("etichetta")>-1||c==="nuovo")return"b-new";
-  if(c.indexOf("come nuovo")>-1||c.indexOf("ottim")>-1)return"b-great";
-  if(c.indexOf("buon")>-1)return"b-good";return"b-neutral"}
-
-function norm(c,i){
-  if(!c||!c.sku)return null;
-  return{idx:i,sku:String(c.sku),brand:String(c.brand||""),categoria:String(c.categoria||""),
-    taglia:String(c.taglia||""),condizioni:String(c.condizioni||""),prezzo:Number(c.prezzo)||0,
-    foto:(Array.isArray(c.foto)?c.foto:[]).filter(function(x){return typeof x==="string"&&safeUrl(x)}),
-    stato:String(c.stato||"disponibile").toLowerCase(),
-    vinted:safeUrl(String(c.vinted_url||c.link_vinted||""),true)}
+const API="https://resell-shop-v8.angelosassonia00.workers.dev";
+const ORDERS_ENABLED=false; // Attivare solo dopo aver completato i dati del titolare e l'informativa privacy.
+const $=s=>document.querySelector(s);
+const eur=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let products=[],cart=[];
+function productText(p){return [p.brand,p.model,p.category,p.size,p.color,p.sku].filter(Boolean).join(" ")}
+async function load(){
+ try{const r=await fetch(API+"/api/products");if(!r.ok)throw Error("HTTP "+r.status);products=await r.json();if(!Array.isArray(products))throw Error("Formato catalogo non valido");fillFilters();render()}
+ catch(e){$("#count").textContent="Catalogo non disponibile";$("#empty").hidden=false;$("#empty").textContent="Non riusciamo a caricare il catalogo in questo momento. Riprova più tardi."}
 }
-
-var capi=[],F={q:"",brand:"",categoria:"",taglia:"",cond:"",venduti:false,sort:"recenti"};
-
-function placeholder(c){var p=el("span","ph",c.brand.replace(/[^A-Za-z0-9]/g,"").slice(0,2)||"RS");
-  p.style.setProperty("--h",hue(c.brand||c.sku));return p}
-
-function photo(c,url){
-  var box=el("span","photo");
-  if(url){var img=new Image();img.loading="lazy";img.alt=c.brand+" "+c.categoria;img.src=safeUrl(url);
-    img.onerror=function(){img.replaceWith(placeholder(c))};box.append(img)}
-  else box.append(placeholder(c));
-  return box}
-
-function card(c){
-  var li=el("li",c.stato==="venduto"?"off":"");
-  var b=el("button","card");b.type="button";
-  var ph=photo(c,c.foto[0]);
-  if(c.stato==="riservato"||c.stato==="venduto")ph.append(el("span","stato",c.stato==="venduto"?"Venduto":"Riservato"));
-  var tag=el("span","tag");
-  tag.append(el("span","brand",c.brand||"Senza brand"));
-  tag.append(el("span","meta",[c.categoria,c.taglia?("taglia "+c.taglia):""].filter(Boolean).join(", ")));
-  if(c.condizioni)tag.append(el("span","badge "+condClass(c.condizioni),c.condizioni));
-  var pr=el("span","price");pr.append(el("b","",eur(c.prezzo)),el("span","sku",c.sku));
-  tag.append(pr);
-  b.append(ph,tag);
-  b.setAttribute("aria-label",c.brand+" "+c.categoria+", "+eur(c.prezzo)+", apri dettaglio");
-  b.addEventListener("click",function(){open(c)});
-  li.append(b);return li}
-
-function opts(sel,label,vals){
-  var cur=sel.value;sel.textContent="";
-  var o=el("option","",label);o.value="";sel.append(o);
-  vals.forEach(function(v){var x=el("option","",v);x.value=v;sel.append(x)});
-  sel.value=vals.indexOf(cur)>-1?cur:""}
-function uniq(k,sorter){var s={};capi.forEach(function(c){if(c[k])s[c[k]]=1});
-  return Object.keys(s).sort(sorter||function(a,b){return a.localeCompare(b,"it")})}
-
+function fillFilters(){
+ for(const [id,key,label] of [["brand","brand","Tutti i brand"],["category","category","Tutte le categorie"]]){
+  const values=[...new Set(products.map(p=>p[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+  $("#"+id).innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+ }
+}
 function render(){
-  var q=F.q.trim().toLowerCase();
-  var list=capi.filter(function(c){
-    if(!F.venduti&&c.stato==="venduto")return false;
-    if(F.brand&&c.brand!==F.brand)return false;
-    if(F.categoria&&c.categoria!==F.categoria)return false;
-    if(F.taglia&&c.taglia!==F.taglia)return false;
-    if(F.cond&&c.condizioni!==F.cond)return false;
-    if(q&&(c.brand+" "+c.categoria+" "+c.sku).toLowerCase().indexOf(q)<0)return false;
-    return true});
-  list.sort(function(a,b){return F.sort==="asc"?a.prezzo-b.prezzo:F.sort==="desc"?b.prezzo-a.prezzo:b.idx-a.idx});
-  var g=$("#grid");g.textContent="";list.forEach(function(c){g.append(card(c))});
-  $("#empty").hidden=list.length>0;
-  $("#count").textContent=list.length+(list.length===1?" capo":" capi")}
-
-function reset(){
-  F={q:"",brand:"",categoria:"",taglia:"",cond:"",venduti:false,sort:"recenti"};
-  $("#q").value="";["brand","categoria","taglia","cond"].forEach(function(k){$("#"+k).value=""});
-  $("#venduti").checked=false;$("#sort").value="recenti";render()}
-
-function open(c){
-  var d=$("#dlg");d.textContent="";
-  var wrap=el("div","dlg");
-  var gal=el("div","gal");
-  var main=el("div");main.append(photo(c,c.foto[0]));gal.append(main);
-  if(c.foto.length>1){
-    var th=el("div","thumbs");
-    c.foto.forEach(function(u,i){
-      var b=el("button");b.type="button";b.setAttribute("aria-label","Foto "+(i+1));
-      if(i===0)b.setAttribute("aria-current","true");
-      var im=new Image();im.alt="";im.src=safeUrl(u);b.append(im);
-      b.addEventListener("click",function(){
-        main.textContent="";main.append(photo(c,u));
-        th.querySelectorAll("button").forEach(function(x){x.removeAttribute("aria-current")});
-        b.setAttribute("aria-current","true")});
-      th.append(b)});
-    gal.append(th)}
-  var info=el("div","info");
-  var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Chiudi");x.addEventListener("click",function(){d.close()});
-  info.append(x,el("h2","",(c.brand+" "+c.categoria).trim()));
-  info.append(el("div","big",eur(c.prezzo)));
-  var dl=el("dl");
-  [["SKU",c.sku],["Brand",c.brand],["Categoria",c.categoria],["Taglia",c.taglia],["Condizioni",c.condizioni]]
-    .forEach(function(r){if(r[1]){dl.append(el("dt","",r[0]),el("dd","",r[1]))}});
-  info.append(dl);
-  var a=el("a","btn main",c.stato==="venduto"?"Venduto":"Apri su Vinted");
-  if(c.vinted&&c.stato!=="venduto"){a.href=c.vinted;a.target="_blank";a.rel="noopener noreferrer"}
-  else a.setAttribute("aria-disabled","true");
-  var cp=el("button","btn","Copia SKU");cp.type="button";
-  cp.addEventListener("click",function(){
-    var done=function(){cp.textContent="SKU copiato";setTimeout(function(){cp.textContent="Copia SKU"},1800)};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c.sku).then(done,done)}
-    else{var t=document.createElement("textarea");t.value=c.sku;document.body.append(t);t.select();
-      try{document.execCommand("copy")}catch(e){}t.remove();done()}});
-  info.append(a,cp);
-  if(c.stato==="riservato")info.append(el("p","hint","Questo capo è riservato: potrebbe tornare disponibile."));
-  else if(c.stato!=="venduto")info.append(el("p","hint","Per prenotarlo, scrivi lo SKU nel messaggio al venditore su Vinted."));
-  wrap.append(gal,info);d.append(wrap);d.showModal()}
-
-$("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
-$("#q").addEventListener("input",function(e){F.q=e.target.value;render()});
-[["brand","brand"],["categoria","categoria"],["taglia","taglia"],["cond","cond"]].forEach(function(p){
-  $("#"+p[0]).addEventListener("change",function(e){F[p[1]]=e.target.value;render()})});
-$("#venduti").addEventListener("change",function(e){F.venduti=e.target.checked;render()});
-$("#sort").addEventListener("change",function(e){F.sort=e.target.value;render()});
-$("#reset").addEventListener("click",reset);$("#reset2").addEventListener("click",reset);
-
-fetch("catalogo.json",{cache:"no-cache"}).then(function(r){
-  if(!r.ok)throw new Error("HTTP "+r.status);return r.json()
-}).then(function(data){
-  var arr=Array.isArray(data)?data:(data.capi||[]);
-  capi=arr.map(norm).filter(Boolean);
-  if(data.aggiornato){var d=new Date(data.aggiornato);
-    if(!isNaN(d))$("#agg").textContent="Catalogo aggiornato il "+d.toLocaleDateString("it-IT")+"."}
-  opts($("#brand"),"Tutti i brand",uniq("brand"));
-  opts($("#categoria"),"Tutte le categorie",uniq("categoria"));
-  opts($("#taglia"),"Tutte le taglie",uniq("taglia",cmpTaglia));
-  opts($("#cond"),"Tutte le condizioni",uniq("condizioni"));
-  render()
-}).catch(function(e){console.error(e);$("#err").hidden=false;$("#count").textContent=""});
-})();
+ const q=$("#q").value.trim().toLowerCase(),brand=$("#brand").value,cat=$("#category").value;
+ let list=products.filter(p=>(!q||productText(p).toLowerCase().includes(q))&&(!brand||p.brand===brand)&&(!cat||p.category===cat));
+ list.sort((a,b)=>$("#sort").value==="low"?a.price-b.price:$("#sort").value==="high"?b.price-a.price:String(b.sku).localeCompare(String(a.sku)));
+ $("#count").textContent=list.length+" "+(list.length===1?"articolo":"articoli");
+ $("#empty").hidden=list.length>0;
+ $("#grid").innerHTML=list.map(p=>{
+  const image=Array.isArray(p.photos)?p.photos[0]:"";
+  return '<article class="card"><div class="visual">'+(image?'<img loading="lazy" src="'+esc(image)+'" alt="'+esc(p.brand+" "+(p.model||p.category))+'">':'<div class="placeholder">'+esc((p.brand||"RS").slice(0,2).toUpperCase())+'</div>')+'<span class="sku">'+esc(p.sku)+'</span></div><div class="details"><div class="brand">'+esc(p.brand||"Brand")+'</div><div class="desc">'+esc([p.model||p.category,p.size?"Taglia "+p.size:"",p.condition].filter(Boolean).join(" · "))+'</div><div class="price-row"><span class="price">'+eur(p.price)+'</span><button class="add" data-add="'+esc(p.sku)+'">AGGIUNGI +</button></div></div></article>';
+ }).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.sku===b.dataset.add);if(p&&!cart.some(x=>x.sku===p.sku))cart.push(p);updateCart()});
+}
+function updateCart(){
+ $("#cartCount").textContent=cart.length;
+ $("#cartItems").innerHTML=cart.map(p=>'<div class="cart-line"><span>'+esc(p.brand+" "+(p.model||p.category))+'<br><small class="muted">'+esc(p.sku)+'</small></span><b>'+eur(p.price)+'</b><button class="remove" data-remove="'+esc(p.sku)+'">Rimuovi</button></div>').join("")||'<p class="muted">Il carrello è vuoto.</p>';
+ $("#total").textContent="Totale indicativo: "+eur(cart.reduce((s,p)=>s+Number(p.price),0));
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart=cart.filter(p=>p.sku!==b.dataset.remove);updateCart()});
+ $("#send").disabled=!ORDERS_ENABLED||!cart.length;
+ if(!ORDERS_ENABLED)$("#status").textContent="Richieste temporaneamente disattivate: il titolare deve completare prima i dati e l’informativa privacy.";
+}
+$("#q").addEventListener("input",render);$("#brand").addEventListener("change",render);$("#category").addEventListener("change",render);$("#sort").addEventListener("change",render);
+$("#openCart").onclick=()=>{$("#overlay").classList.add("open");updateCart()};
+$("#close").onclick=()=>$("#overlay").classList.remove("open");
+$("#overlay").onclick=e=>{if(e.target.id==="overlay")$("#overlay").classList.remove("open")};
+$("#privacy").onchange=()=>{$("#send").disabled=!ORDERS_ENABLED||!cart.length||!$("#privacy").checked};
+$("#checkout").onsubmit=async e=>{
+ e.preventDefault();if(!ORDERS_ENABLED||!cart.length)return;
+ const f=Object.fromEntries(new FormData(e.target).entries());$("#send").disabled=true;$("#status").textContent="Invio richiesta…";
+ try{
+  for(const p of cart){
+   const r=await fetch(API+"/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sku:p.sku,customer_name:f.name,customer_email:f.email,customer_phone:f.phone||"",notes:(f.city||"")+" — "+(f.notes||"")})});
+   const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||"Richiesta non riuscita");
+  }
+  $("#status").textContent="Richiesta inviata. Ti ricontatteremo per confermare.";cart=[];updateCart();e.target.reset();
+ }catch(err){$("#status").textContent="Attenzione: "+err.message+" Contattaci prima di riprovare per evitare richieste duplicate."}
+ finally{$("#send").disabled=!ORDERS_ENABLED||!cart.length||!$("#privacy").checked}
+};
+load();
 </script>
-</body>
-</html>
+</body></html>
