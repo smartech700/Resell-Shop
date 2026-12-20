@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catalogo</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:20px;background:#f6f6f4;color:#18181b}
+    .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+    .top input{flex:1;min-width:220px;max-width:420px;padding:10px 12px;border-radius:8px;border:1px solid #d4d4d8;background:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column}
+    .card img{width:100%;height:220px;object-fit:cover;border-radius:8px;background:#e4e4e7}
+    .placeholder{height:220px;border-radius:8px;background:#e4e4e7;display:flex;align-items:center;justify-content:center;color:#71717a;font-size:.9rem}
+    .meta{color:#52525b;font-size:.9rem;margin:4px 0}
+    .price{font-size:1.1rem;font-weight:700;margin:6px 0}
+    .btn{display:inline-block;margin-top:auto;padding:10px 14px;border-radius:8px;background:#18181b;color:#fff;text-decoration:none;font-weight:600;text-align:center}
+    .btn.disabled{background:#a1a1aa;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <input id="q" type="search" placeholder="Filtra per marca, capo o taglia..." />
+  </div>
+  <div id="grid" class="grid"></div>
+  <script>
+    let items = [];
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const list = items.filter(i => {
+        if (i.status && i.status !== 'disponibile') return false;
+        if (!term) return true;
+        return `${i.brand || ''} ${i.title || ''} ${i.size || ''}`.toLowerCase().includes(term);
+      });
+      if (!list.length) {
+        grid.innerHTML = '<p>Nessun capo disponibile al momento.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(i => {
+        const title = i.title || 'Capo';
+        const msg = encodeURIComponent(`Ciao, mi interessa: ${title} (${i.size || 'N/D'}) - €${i.price ?? 0}`);
+        const phone = String(i.whatsapp_phone || '').replace(/\D/g, '');
+        const wa = phone ? `https://wa.me/${phone}?text=${msg}` : '#';
+        const media = i.image
+          ? `<img src="${i.image}" alt="${title}">`
+          : `<div class="placeholder">Foto da inserire</div>`;
+        return `<article class="card">
+          ${media}
+          <h3>${title}</h3>
+          <div class="meta">${i.brand || 'Da verificare'} · Taglia ${i.size || '-'}</div>
+          <div class="price">€${i.price ?? 0}</div>
+          <div class="meta">${i.condition || 'Da verificare'} — ${i.defects || 'Non evidenti nelle foto'}</div>
+          <a class="btn ${phone ? '' : 'disabled'}" href="${wa}" target="_blank" rel="noopener">${phone ? 'Prenota su WhatsApp' : 'Imposta whatsapp_phone'}</a>
+        </article>`;
+      }).join('');
+    }
+    fetch('./catalogo.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => { items = Array.isArray(d) ? d : []; render(); })
+      .catch(() => { grid.innerHTML = '<p>Impossibile caricare catalogo.json.</p>'; });
+    q.addEventListener('input', render);
+  </script>
+</body>
+</html>
